@@ -20,7 +20,7 @@
 
 This project was built collaboratively by:
 - **Kareem** (`@kareem56`)
-- **Jana Muhammad**
+- **Jana Muhammad** (`@jana-ds-da`)
 
 ---
 
