@@ -19,8 +19,26 @@
 ## Team & Contributors
 
 This project was built collaboratively by:
-- **Kareem** (`@kareem56`)
-- **Jana Muhammad** (`@jana-ds-da`)
+- **Kareem** ([@kareem56](https://github.com/kareem56))
+- **Jana Muhammad** ([@jana-ds-da](https://github.com/jana-ds-da))
+
+---
+
+## Interactive Dashboard Preview
+
+<div align="center">
+  <img src="docs/assets/ui_overview.jpg" alt="STELLAR Dashboard - Model Selection, SDSS Measurements & Prediction" width="95%"/>
+  <br/>
+  <sub><i><b>Classification & Confidence:</b> Live switching across 6 ML/DL/SOM models with interactive SDSS sliders and sample presets.</i></sub>
+  <br/><br/>
+  <img src="docs/assets/ui_xai.jpg" alt="STELLAR XAI - SHAP, Runner-Up Comparison, What-If Curve & Counterfactuals" width="95%"/>
+  <br/>
+  <sub><i><b>Explainable AI (XAI):</b> Feature contributions (SHAP / Integrated Gradients), runner-up comparison, sanity checks, What-If curves, and counterfactuals.</i></sub>
+  <br/><br/>
+  <img src="docs/assets/ui_rag_llm_dark.jpg" alt="STELLAR Dark Mode - Redshift Plane, arXiv Hybrid RAG & Local Qwen2.5 Chat" width="95%"/>
+  <br/>
+  <sub><i><b>Scientific RAG & Local LLM (Dark Mode):</b> Redshift–colour plane, top retrieved arXiv papers with semantic similarity scores, and Qwen2.5-1.5B chat.</i></sub>
+</div>
 
 ---
 
