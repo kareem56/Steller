@@ -1,0 +1,3 @@
+sklearn 1.6.1
+torch 2.14.1+cpu
+shap 0.54.1

@@ -1,0 +1,29 @@
+# Large models & weights
+*.gguf
+*.pkl
+*.pth
+*.bin
+*.onnx
+*.safetensors
+models/llm/*
+!models/llm/.gitkeep
+
+# Large datasets & caches
+*.csv
+*.parquet
+data/cache/
+data/raw/*.csv
+data/processed/*.csv
+
+# Virtual environments & IDE
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Duplicate export folder
+steller22/stellar_export/

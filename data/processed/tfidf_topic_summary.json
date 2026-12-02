@@ -1,0 +1,439 @@
+{
+  "total_papers": 80184,
+  "top_overall_terms": [
+    {
+      "term": "galaxies",
+      "mean_tfidf": 0.025587031650036302
+    },
+    {
+      "term": "mass",
+      "mean_tfidf": 0.023657949302804956
+    },
+    {
+      "term": "star",
+      "mean_tfidf": 0.02190468431070439
+    },
+    {
+      "term": "stellar",
+      "mean_tfidf": 0.021641077564157372
+    },
+    {
+      "term": "galaxy",
+      "mean_tfidf": 0.02110611240450413
+    },
+    {
+      "term": "emission",
+      "mean_tfidf": 0.019590298834966085
+    },
+    {
+      "term": "stars",
+      "mean_tfidf": 0.019268538636147577
+    },
+    {
+      "term": "formation",
+      "mean_tfidf": 0.017630504862268293
+    },
+    {
+      "term": "ray",
+      "mean_tfidf": 0.016047555773003905
+    },
+    {
+      "term": "line",
+      "mean_tfidf": 0.015181589281906783
+    },
+    {
+      "term": "gas",
+      "mean_tfidf": 0.014848010681429763
+    },
+    {
+      "term": "evolution",
+      "mean_tfidf": 0.014787980544984085
+    },
+    {
+      "term": "redshift",
+      "mean_tfidf": 0.014753774631677152
+    },
+    {
+      "term": "star formation",
+      "mean_tfidf": 0.01426476152324356
+    },
+    {
+      "term": "sample",
+      "mean_tfidf": 0.013880732083191013
+    },
+    {
+      "term": "survey",
+      "mean_tfidf": 0.013755174998510707
+    },
+    {
+      "term": "spectral",
+      "mean_tfidf": 0.013737541158977202
+    },
+    {
+      "term": "lines",
+      "mean_tfidf": 0.013478141096750978
+    },
+    {
+      "term": "optical",
+      "mean_tfidf": 0.013427827743950231
+    },
+    {
+      "term": "spectra",
+      "mean_tfidf": 0.013359684112775674
+    },
+    {
+      "term": "galactic",
+      "mean_tfidf": 0.01288494830984466
+    },
+    {
+      "term": "properties",
+      "mean_tfidf": 0.012753886556519912
+    },
+    {
+      "term": "solar",
+      "mean_tfidf": 0.012610180848254686
+    },
+    {
+      "term": "luminosity",
+      "mean_tfidf": 0.012588412299894004
+    },
+    {
+      "term": "agn",
+      "mean_tfidf": 0.012488580740277767
+    }
+  ],
+  "class_top_terms": {
+    "Galaxy": [
+      {
+        "term": "galaxies",
+        "score": 0.04957354532148635
+      },
+      {
+        "term": "mass",
+        "score": 0.04208377100152099
+      },
+      {
+        "term": "galaxy",
+        "score": 0.039475156536174734
+      },
+      {
+        "term": "formation",
+        "score": 0.03827666913340032
+      },
+      {
+        "term": "stellar",
+        "score": 0.03625344253397763
+      },
+      {
+        "term": "star",
+        "score": 0.035854354880130404
+      },
+      {
+        "term": "star formation",
+        "score": 0.035393009657843644
+      },
+      {
+        "term": "stellar mass",
+        "score": 0.03403051443424086
+      },
+      {
+        "term": "gas",
+        "score": 0.023907626600603613
+      },
+      {
+        "term": "evolution",
+        "score": 0.022282507606566
+      },
+      {
+        "term": "rate",
+        "score": 0.022106625171976865
+      },
+      {
+        "term": "redshift",
+        "score": 0.02032757779432303
+      },
+      {
+        "term": "formation rate",
+        "score": 0.020070903082601774
+      },
+      {
+        "term": "massive",
+        "score": 0.017947260466130748
+      },
+      {
+        "term": "properties",
+        "score": 0.01762667391453375
+      }
+    ],
+    "Star": [
+      {
+        "term": "stars",
+        "score": 0.04892013262869073
+      },
+      {
+        "term": "stellar",
+        "score": 0.04142139475749085
+      },
+      {
+        "term": "mass",
+        "score": 0.02695100733664261
+      },
+      {
+        "term": "evolution",
+        "score": 0.026713467547781727
+      },
+      {
+        "term": "stellar evolution",
+        "score": 0.025554650957257646
+      },
+      {
+        "term": "star",
+        "score": 0.025256030476606246
+      },
+      {
+        "term": "parameters",
+        "score": 0.02264310339242181
+      },
+      {
+        "term": "type",
+        "score": 0.02188640956700813
+      },
+      {
+        "term": "temperature",
+        "score": 0.020957172490832943
+      },
+      {
+        "term": "solar",
+        "score": 0.019321283150306484
+      },
+      {
+        "term": "effective",
+        "score": 0.01914677985672556
+      },
+      {
+        "term": "spectral",
+        "score": 0.019016621214888518
+      },
+      {
+        "term": "binary",
+        "score": 0.01875206022614703
+      },
+      {
+        "term": "spectra",
+        "score": 0.01827175425413402
+      },
+      {
+        "term": "effective temperature",
+        "score": 0.018182830749315593
+      }
+    ],
+    "Quasar / AGN": [
+      {
+        "term": "agn",
+        "score": 0.05430087099432344
+      },
+      {
+        "term": "nuclei",
+        "score": 0.051421547913191125
+      },
+      {
+        "term": "galactic nuclei",
+        "score": 0.05119984582541946
+      },
+      {
+        "term": "active galactic",
+        "score": 0.050475349538187136
+      },
+      {
+        "term": "active",
+        "score": 0.049537857416879744
+      },
+      {
+        "term": "galactic",
+        "score": 0.043781426856502
+      },
+      {
+        "term": "black",
+        "score": 0.035979799344739154
+      },
+      {
+        "term": "ray",
+        "score": 0.03517932410025578
+      },
+      {
+        "term": "hole",
+        "score": 0.028833142499530978
+      },
+      {
+        "term": "black hole",
+        "score": 0.028698328511160765
+      },
+      {
+        "term": "accretion",
+        "score": 0.028372642887753003
+      },
+      {
+        "term": "agns",
+        "score": 0.026031708231205538
+      },
+      {
+        "term": "radio",
+        "score": 0.02513281815278465
+      },
+      {
+        "term": "sources",
+        "score": 0.023449729982227226
+      },
+      {
+        "term": "galaxies",
+        "score": 0.02336102450646636
+      }
+    ]
+  },
+  "nmf_topics": [
+    {
+      "topic_id": 0,
+      "paper_count": 8352,
+      "keywords": [
+        "star formation",
+        "formation",
+        "galaxies",
+        "star",
+        "forming",
+        "star forming",
+        "formation rate",
+        "galaxy",
+        "sfr",
+        "gas",
+        "rate",
+        "stellar"
+      ]
+    },
+    {
+      "topic_id": 1,
+      "paper_count": 8114,
+      "keywords": [
+        "ray",
+        "gamma",
+        "gamma ray",
+        "energy",
+        "radio",
+        "sources",
+        "spectral",
+        "source",
+        "emission",
+        "rays",
+        "jet",
+        "flux"
+      ]
+    },
+    {
+      "topic_id": 2,
+      "paper_count": 18044,
+      "keywords": [
+        "stars",
+        "stellar",
+        "mass",
+        "dwarf",
+        "parameters",
+        "star",
+        "binary",
+        "dwarfs",
+        "age",
+        "solar",
+        "evolution",
+        "metallicity"
+      ]
+    },
+    {
+      "topic_id": 3,
+      "paper_count": 12567,
+      "keywords": [
+        "survey",
+        "redshift",
+        "sky",
+        "sdss",
+        "photometric",
+        "sample",
+        "redshifts",
+        "galaxies",
+        "sky survey",
+        "sloan",
+        "digital",
+        "digital sky"
+      ]
+    },
+    {
+      "topic_id": 4,
+      "paper_count": 14996,
+      "keywords": [
+        "emission",
+        "line",
+        "lines",
+        "absorption",
+        "continuum",
+        "emission lines",
+        "gas",
+        "alpha",
+        "spectra",
+        "region",
+        "dust",
+        "emission line"
+      ]
+    },
+    {
+      "topic_id": 5,
+      "paper_count": 6612,
+      "keywords": [
+        "black",
+        "hole",
+        "black hole",
+        "accretion",
+        "black holes",
+        "holes",
+        "agn",
+        "nuclei",
+        "active",
+        "supermassive",
+        "active galactic",
+        "galactic nuclei"
+      ]
+    },
+    {
+      "topic_id": 6,
+      "paper_count": 8243,
+      "keywords": [
+        "dark",
+        "matter",
+        "dark matter",
+        "halo",
+        "galaxy",
+        "mass",
+        "simulations",
+        "cosmological",
+        "galaxies",
+        "halos",
+        "stellar mass",
+        "stellar"
+      ]
+    },
+    {
+      "topic_id": 7,
+      "paper_count": 3256,
+      "keywords": [
+        "sn",
+        "ia",
+        "sne",
+        "supernova",
+        "supernovae",
+        "type",
+        "light",
+        "type ia",
+        "explosion",
+        "sne ia",
+        "light curve",
+        "curve"
+      ]
+    }
+  ]
+}
