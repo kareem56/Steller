@@ -39,7 +39,14 @@ ul.cl{list-style:none;margin:8px 0 0;padding:0}.cl li{margin:7px 0;padding-left:
 @media(max-width:860px){.app{grid-template-columns:1fr;padding:14px 14px 90px}.side{position:fixed;z-index:5;top:auto;bottom:10px;left:10px;right:10px;height:auto;flex-direction:row;justify-content:space-around;padding:6px}.logo{display:none}.nv{width:auto;flex:1;padding:6px 0}.w8,.w4{grid-column:span 12}.fl{grid-template-columns:96px 80px 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="app">
-<nav class="side"><div class="logo">✦</div><button class="nv on">▦<small>Dashboard</small></button><button class="nv" id="th">◐<small>Theme</small></button></nav>
+<nav class="side">
+  <div class="logo">✦</div>
+  <button class="nv on" onclick="window.scrollTo({top:0,behavior:'smooth'})">▦<small>Models</small></button>
+  <button class="nv" onclick="document.querySelector('[data-r]').scrollIntoView({behavior:'smooth'})">◈<small>XAI</small></button>
+  <button class="nv" onclick="document.getElementById('res-list')?.scrollIntoView({behavior:'smooth'})">❖<small>RAG·AI</small></button>
+  <button class="nv" onclick="document.getElementById('cnn-res')?.scrollIntoView({behavior:'smooth'})">◉<small>CNN</small></button>
+  <button class="nv" id="th">◐<small>Theme</small></button>
+</nav>
 <main><header class="top"><div><span class="mut">Object Classification Intelligence</span><h1>STELLAR</h1></div><span><span class="chip" id="eng">…</span> <span id="dt" class="mut"></span></span></header>
 <section class="grid" id="g"></section></main></div>
 <script>
@@ -73,7 +80,7 @@ const live={name:'Live API',async explain(v){const r=await post('/explain',{mode
 async sweep(v,i,g){const r=await post('/sweep',{model:M,features:obj(v),feature:F[i][0],values:g});return r.probs.map(arr)}};
 // ---- markup ----
 $('#g').innerHTML=`
-<div class="card w8" id="inp" style="--i:0"><h3>Enter measurements</h3><div class="row" style="margin:0 0 10px"><span class="mut">Model</span>${[['rf','Random Forest'],['dt','Decision Tree'],['lr','Logistic Regression'],['nb','Naive Bayes'],['mlp','MLP'],['som','SOM']].map(m=>`<button class="bt mb ${m[0]=='rf'?'on':''}" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>
+<div class="card w8" id="inp" style="--i:0"><div class="row" style="margin:0 0 10px;justify-content:space-between"><h3 style="margin:0">Enter measurements</h3><span class="chip" id="mod-acc">RF · 97.95% Test Acc</span></div><div class="row" style="margin:0 0 10px;gap:6px"><span class="mut">Model</span>${[['rf','Random Forest'],['dt','Decision Tree'],['lr','Logistic Regression'],['nb','Naive Bayes'],['knn','KNN'],['svm','SVM'],['kmeans','K-Means'],['mlp','MLP'],['lstm','LSTM'],['gru','GRU'],['som','SOM']].map(m=>`<button class="bt mb ${m[0]=='rf'?'on':''}" data-m="${m[0]}" style="padding:6px 11px;font-size:12.5px">${m[1]}</button>`).join('')}</div>
 <div class="row" style="margin:0 0 10px; gap:8px; align-items:center;"><span class="mut">Sample</span><select id="smp-sel" style="flex:1; padding:7px 10px; font-weight:600; cursor:pointer;">${SAMPLES.map((s,i)=>`<option value="${i}">${s.name} [True: ${s.label}]</option>`).join('')}</select><button class="bt" id="smp-next" title="Cycle to next sample">Next ❯</button></div>
 <div id="smp-box" style="margin-bottom:12px; padding:10px 14px; border-radius:12px; background:var(--tr); border:1px solid var(--bd);"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><span>Ground Truth (الكلاس الحقيقي في الداتا): <b id="smp-truth" style="font-size:15px; color:var(--c0)">GALAXY</b></span><span class="chip" id="smp-type" style="font-weight:600; color:var(--ok)">Easy Case</span></div><div id="smp-note" class="mut sm">Obvious galaxy (redshift 0.42). All models easily predict GALAXY.</div></div>
 <div id="fields"></div>
@@ -91,7 +98,8 @@ $('#fields').innerHTML=F.map((f,i)=>`<label class="fl"><span>${f[1]} <small>${f[
 $('#sw').innerHTML=F.slice(2).map((f,i)=>`<option value="${i+2}">${f[0]}</option>`).join('');$('#sw').value=7;
 const sync=()=>F.forEach((f,i)=>{$('#n'+i).value=V[i];$('#r'+i).value=V[i]});
 F.forEach((f,i)=>['n','r'].forEach(p=>$('#'+p+i).oninput=e=>{V[i]=+e.target.value;$('#'+(p=='n'?'r':'n')+i).value=V[i];$('#n'+i).classList.toggle('err',!(V[i]>=f[3]&&V[i]<=f[4]))}));
-document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll('.mb').forEach(x=>x.classList.toggle('on',x==b));predict()});
+const MOD_INFO={rf:'Random Forest · 97.95% Test Acc',dt:'Decision Tree · 97.17% Test Acc',lr:'Logistic Regression · 95.53% Test Acc',nb:'Naive Bayes · 92.34% Test Acc',knn:'KNN (k=5) · 93.96% Test Acc',svm:'SVM (RBF) · 97.12% Test Acc',kmeans:'K-Means (Unsup.) · 85.59% Test Acc',mlp:'PyTorch MLP · 97.13% Test Acc',lstm:'PyTorch LSTM · 96.93% Test Acc',gru:'PyTorch GRU · 97.21% Test Acc',som:'PyTorch SOM (Unsup.) · 93.25% Test Acc'};
+document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll('.mb').forEach(x=>x.classList.toggle('on',x==b));if($('#mod-acc'))$('#mod-acc').textContent=MOD_INFO[M]||M.toUpperCase();predict()});
 // ---- helpers ----
 const cnt=(el,to)=>{const t0=performance.now(),f=t=>{const k=RM?1:Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+'%';k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
 let sd=7;const rn=()=>{sd=sd*16807%2147483647;return sd/2147483647},gs=()=>Math.sqrt(-2*Math.log(rn()+1e-9))*Math.cos(6.283*rn());
@@ -209,9 +217,36 @@ $('#smp-next').onclick=()=>loadSample((curSample+1)%SAMPLES.length);
     <div id="tm-body" style="margin-top:10px" class="sm mut">Loading text mining summary...</div>
   `;
 
+  const cnnCard=document.createElement('div');
+  cnnCard.className='card w12';
+  cnnCard.style.setProperty('--i',10);
+  cnnCard.innerHTML=`
+    <div class="row" style="margin-top:0;justify-content:space-between">
+      <div>
+        <h3>Space Image Classification (PyTorch CNN + Grad-CAM XAI + RAG)</h3>
+        <small class="mut">Trained on 10,000 real SDSS DR17 cutouts (GALAXY vs STAR)</small>
+      </div>
+      <div class="row" style="margin-top:0">
+        <input type="file" id="img-up" accept="image/*" style="display:none">
+        <button class="bt" id="btn-img-up">Upload Space Image</button>
+        <button class="bt on" id="btn-img-llm">Explain Image with Qwen2.5</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <span class="mut sm">SDSS Samples:</span>
+      ${['galaxy_1.jpg','galaxy_2.jpg','galaxy_3.jpg','star_1.jpg','star_2.jpg','star_3.jpg'].map(fn=>`<button class="bt img-smp" data-img="/samples/${fn}" style="padding:5px 10px;font-size:12px">${fn.replace('.jpg','').toUpperCase()}</button>`).join('')}
+    </div>
+    <div class="row" style="margin-top:14px;align-items:flex-start;gap:20px">
+      <div style="text-align:center"><small class="mut">Input Cutout</small><br><img id="img-orig" src="/samples/galaxy_1.jpg" style="width:160px;height:160px;border-radius:14px;border:1px solid var(--bd);object-fit:cover;margin-top:6px"></div>
+      <div style="text-align:center"><small class="mut">CNN Grad-CAM (XAI)</small><br><img id="img-cam" src="/samples/galaxy_1.jpg" style="width:160px;height:160px;border-radius:14px;border:1px solid var(--bd);object-fit:cover;margin-top:6px"></div>
+      <div style="flex:1;min-width:220px" id="cnn-res" class="sm">Click an SDSS sample or upload an image to run CNN + Grad-CAM + arXiv RAG.</div>
+    </div>
+  `;
+
   g.appendChild(researchCard);
   g.appendChild(llmCard);
   g.appendChild(tmCard);
+  g.appendChild(cnnCard);
 
   let lastPred='GALAXY', tmData=null, chatHistory=[];
   const featObj=()=>Object.fromEntries(F.map((f,i)=>[f[0],V[i]]));
@@ -327,6 +362,53 @@ $('#smp-next').onclick=()=>loadSample((curSample+1)%SAMPLES.length);
   $('#btn-ask').onclick=askAstroAI;
   $('#btn-clr').onclick=()=>{chatHistory=[];$('#chat-log').innerHTML='<div class="msg-a" dir="auto">Chat cleared. Ask me anything!</div>';};
   $('#ask-in').onkeydown=e=>{if(e.key==='Enter')askAstroAI();};
+
+  let lastImageBlob=null;
+  async function runCNN(blob, useLLM=false){
+    if(E===demo){$('#cnn-res').innerHTML='<span class="bad">Start live server with run.bat to run CNN + Grad-CAM.</span>';return;}
+    lastImageBlob=blob;
+    $('#img-orig').src=URL.createObjectURL(blob);
+    $('#cnn-res').textContent='Running StellarCNN + Grad-CAM + arXiv RAG...';
+    let thinking=null;
+    if(useLLM){
+      $('#btn-img-llm').disabled=true;
+      thinking=addChatBubble('assistant','Analyzing space image with CNN + Grad-CAM + Qwen2.5...');
+    }
+    try{
+      const fd=new FormData();
+      fd.append('file',blob,'space.jpg');
+      fd.append('use_llm',useLLM?'true':'false');
+      fd.append('language',$('#llm-lang').value);
+      const resp=await fetch('/predict-image',{method:'POST',body:fd});
+      if(!resp.ok) throw new Error('HTTP '+resp.status);
+      const d=await resp.json();
+      lastPred=d.predicted;
+      $('#img-cam').src=d.gradcam_image;
+      const pStr=Object.entries(d.probs).map(([k,v])=>`<div class="ds"><div><span class="dot" style="background:${k=='GALAXY'?'var(--c0)':'var(--c2)'}"></span>${k}<em>${(v*100).toFixed(1)}%</em></div><div class="bar"><u style="width:${(v*100).toFixed(1)}%;background:${k=='GALAXY'?'var(--c0)':'var(--c2)'}"></u></div></div>`).join('');
+      const xaiBullets=(d.xai_details||[]).map(x=>`<li class="${x.ok?'':'x'}">${x.text}</li>`).join('');
+      $('#cnn-res').innerHTML=`<div style="font-size:17px;margin-bottom:8px">CNN Prediction: <b style="color:${d.predicted=='GALAXY'?'var(--c0)':'var(--c2)'}">${d.predicted}</b> <span class="chip">4-Block CNN · 96×96 · 87% Test Acc</span></div>${pStr}<ul class="cl" style="margin-top:10px">${xaiBullets}</ul>`;
+      $('#rq-q').textContent=`Model: CNN (Image) → ${d.predicted} | Query: ${d.generated_query}`;
+      $('#res-list').innerHTML=(d.retrieved_papers||[]).map(p=>`<div class="paper"><div class="paper-h"><a href="${p.arxiv_url}" target="_blank" rel="noopener">${p.title}</a><span class="chip">${(p.semantic_score*100).toFixed(1)}%</span></div><div class="mut" style="margin-top:4px">${p.matched_chunk.slice(0,220)}...</div></div>`).join('');
+      if(useLLM&&d.llm_explanation&&thinking){
+        thinking.textContent=d.llm_explanation;
+        chatHistory.push({role:'assistant',content:d.llm_explanation});
+      }
+    }catch(e){
+      $('#cnn-res').innerHTML=`<span class="bad">Error: ${e.message}</span>`;
+      if(thinking) thinking.textContent='Error: '+e.message;
+    }finally{
+      $('#btn-img-llm').disabled=false;
+    }
+  }
+  document.querySelectorAll('.img-smp').forEach(b=>b.onclick=async()=>{
+    const r=await fetch(b.dataset.img);const blob=await r.blob();runCNN(blob,false);
+  });
+  $('#btn-img-up').onclick=()=>$('#img-up').click();
+  $('#img-up').onchange=e=>{if(e.target.files[0])runCNN(e.target.files[0],false);};
+  $('#btn-img-llm').onclick=async()=>{
+    if(!lastImageBlob){const r=await fetch('/samples/galaxy_1.jpg');lastImageBlob=await r.blob();}
+    runCNN(lastImageBlob,true);
+  };
   $('#tm-tabs').onclick=e=>{
     const b=e.target.closest('button[data-tm]');if(!b)return;
     $('#tm-tabs').querySelectorAll('button').forEach(x=>x.classList.remove('on'));

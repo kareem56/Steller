@@ -13,6 +13,7 @@ models/llm/*
 *.parquet
 data/cache/
 data/raw/*.csv
+data/raw/sdss_images/
 data/processed/*.csv
 
 # Virtual environments & IDE

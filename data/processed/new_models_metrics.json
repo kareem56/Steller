@@ -1,0 +1,38 @@
+{
+  "LSTM (PyTorch)": {
+    "Accuracy": 0.9673,
+    "Precision": 0.9628,
+    "Recall": 0.9631,
+    "F1-Score": 0.9628
+  },
+  "GRU (PyTorch)": {
+    "Accuracy": 0.9701,
+    "Precision": 0.9648,
+    "Recall": 0.9675,
+    "F1-Score": 0.966
+  },
+  "KNN": {
+    "Accuracy": 0.9396,
+    "Precision": 0.9371,
+    "Recall": 0.9293,
+    "F1-Score": 0.933
+  },
+  "K-Means": {
+    "Accuracy": 0.7762,
+    "Precision": 0.7865,
+    "Recall": 0.6818,
+    "F1-Score": 0.7144
+  },
+  "SVM (RBF)": {
+    "Accuracy": 0.9712,
+    "Precision": 0.969,
+    "Recall": 0.9656,
+    "F1-Score": 0.967
+  },
+  "CNN (SDSS Images)": {
+    "Accuracy": 0.848,
+    "Precision": 0.8517,
+    "Recall": 0.848,
+    "F1-Score": 0.8476
+  }
+}

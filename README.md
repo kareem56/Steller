@@ -1,16 +1,16 @@
 <div align="center">
 
-# STELLER — Astrophysics Classification, XAI, Hybrid RAG & Local LLM
+# STELLER — Multimodal Astrophysics Classification, XAI, Hybrid RAG & Local LLM
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-MLP%20%7C%20LSTM%20%7C%20GRU%20%7C%20SOM-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RF%20%7C%20DT%20%7C%20LR%20%7C%20NB-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-MLP%20%7C%20LSTM%20%7C%20GRU%20%7C%20SOM%20%7C%20CNN-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RF%20%7C%20DT%20%7C%20LR%20%7C%20NB%20%7C%20KNN%20%7C%20SVM%20%7C%20KMeans-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Interactive%20Dashboard-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![SHAP](https://img.shields.io/badge/XAI-SHAP%20%7C%20Integrated%20Gradients-7B61FF)](#key-features)
+[![XAI](https://img.shields.io/badge/XAI-SHAP%20%7C%20IG%20%7C%20Grad--CAM-7B61FF)](#interactive-dashboard-showcase)
 [![RAG](https://img.shields.io/badge/RAG-80K%2B%20arXiv%20Papers-0A66C2)](#system-architecture)
-[![Local LLM](https://img.shields.io/badge/LLM-Qwen2.5--1.5B%20GGUF-10B981)](#key-features)
+[![Local LLM](https://img.shields.io/badge/LLM-Qwen2.5--1.5B%20GGUF-10B981)](#system-architecture)
 
-**An end-to-end, local-first astrophysics intelligence platform** combining **8 ML/DL/SOM classifiers** (`GALAXY`, `QSO`, `STAR`) with **Explainable AI**, **Scientific Text Mining (`80,184` arXiv papers)**, **Two-Stage Hybrid RAG**, and a **local quantized LLM (`Qwen2.5-1.5B-Instruct`)** inside a live FastAPI dashboard.
+**An end-to-end, local-first multimodal astrophysics intelligence platform** combining **12 ML, Deep Learning, Unsupervised, and Computer Vision models** (`GALAXY`, `QSO`, `STAR`) with **Explainable AI (SHAP, Integrated Gradients, Grad-CAM)**, **Scientific Text Mining (`80,184` arXiv papers)**, **Two-Stage Hybrid RAG**, and a **local quantized LLM (`Qwen2.5-1.5B-Instruct`)** inside an interactive FastAPI dashboard.
 
 </div>
 
@@ -24,20 +24,28 @@ This project was built collaboratively by:
 
 ---
 
-## Interactive Dashboard Preview
+## Interactive Dashboard Showcase
 
 <div align="center">
-  <img src="docs/assets/ui_overview.jpg" alt="STELLAR Dashboard - Model Selection, SDSS Measurements & Prediction" width="95%"/>
+  <img src="docs/assets/ui_models_light.jpg" alt="STELLAR Dashboard - 11 Tabular Models, SDSS Sliders & XAI" width="95%"/>
   <br/>
-  <sub><i><b>Classification & Confidence:</b> Live switching across 6 ML/DL/SOM models with interactive SDSS sliders and sample presets.</i></sub>
+  <sub><i><b>11 Live Tabular Models & XAI (Light Mode):</b> Instant switching across RF, DT, LR, NB, KNN, SVM, K-Means, MLP, LSTM, GRU, and SOM with confidence ring and SHAP explanations.</i></sub>
   <br/><br/>
-  <img src="docs/assets/ui_xai.jpg" alt="STELLAR XAI - SHAP, Runner-Up Comparison, What-If Curve & Counterfactuals" width="95%"/>
+  <img src="docs/assets/ui_whatif_som.jpg" alt="What-If Sensitivity Curve, Counterfactuals, Redshift Plane & SOM Grid" width="95%"/>
   <br/>
-  <sub><i><b>Explainable AI (XAI):</b> Feature contributions (SHAP / Integrated Gradients), runner-up comparison, sanity checks, What-If curves, and counterfactuals.</i></sub>
+  <sub><i><b>Deep XAI Diagnostics:</b> What-If probability curves, Counterfactual analysis, Redshift–Colour plane, and 10×10 Unsupervised SOM Winning Neuron map.</i></sub>
   <br/><br/>
-  <img src="docs/assets/ui_rag_llm_dark.jpg" alt="STELLAR Dark Mode - Redshift Plane, arXiv Hybrid RAG & Local Qwen2.5 Chat" width="95%"/>
+  <img src="docs/assets/ui_rag_chat_cnn.jpg" alt="arXiv Hybrid RAG, Qwen2.5 Chat, Text Mining & CNN" width="95%"/>
   <br/>
-  <sub><i><b>Scientific RAG & Local LLM (Dark Mode):</b> Redshift–colour plane, top retrieved arXiv papers with semantic similarity scores, and Qwen2.5-1.5B chat.</i></sub>
+  <sub><i><b>Scientific RAG, Qwen2.5 Chat & Text Mining:</b> Top retrieved arXiv papers with semantic similarity scores, multi-turn Qwen2.5 AI chat, and TF-IDF / NMF topic explorer.</i></sub>
+  <br/><br/>
+  <img src="docs/assets/ui_gru_dark.jpg" alt="Dark Mode - PyTorch GRU with Integrated Gradients XAI" width="95%"/>
+  <br/>
+  <sub><i><b>Dark Mode (PyTorch GRU · 97.21% Test Acc):</b> Integrated Gradients feature attributions and runner-up comparison.</i></sub>
+  <br/><br/>
+  <img src="docs/assets/ui_cnn_gradcam.jpg" alt="Space Image CNN + Smooth Grad-CAM Visual XAI" width="95%"/>
+  <br/>
+  <sub><i><b>Space Image Vision (4-Block CNN · 96×96):</b> Real SDSS telescope cutout classification (GALAXY vs STAR) with smooth Grad-CAM heatmap and quantitative morphology XAI.</i></sub>
 </div>
 
 ---
@@ -45,92 +53,101 @@ This project was built collaboratively by:
 ## System Architecture
 
 ```text
-SDSS Measurements (α, δ, u, g, r, i, z, redshift)
-        │
-        ▼
-ML / DL Classifiers (RF, DT, LR, NB, MLP, SOM)  ──►  Predicted Class (GALAXY / QSO / STAR)
-        │
-        ▼
-XAI Attributions (SHAP / Integrated Gradients / SOM BMU)
-        │
-        ▼
-XAI-to-Research Bridge (src/xai_research_bridge.py)
-        │   Translates top influential features into a scientific query
-        ▼
-Two-Stage Hybrid RAG (src/research_retrieval.py)
-  ├─ Stage 1: TF-IDF lexical filtering across 262,448 arXiv chunks
-  └─ Stage 2: Semantic reranking via fastembed (BAAI/bge-small-en-v1.5)
-        │
-        ▼
-Local LLM Explainer & Chat (src/llm_explainer.py · Qwen2.5-1.5B-Instruct GGUF)
-        │   Synthesizes XAI evidence + retrieved arXiv excerpts (no hallucinated claims)
-        ▼
-Interactive Web Dashboard (steller22/stellar-dashboard)
+ ┌─────────────────────────────────────┐       ┌──────────────────────────────────────┐
+ │  Tabular SDSS Photometry + Redshift │       │   SDSS DR17 Telescope Cutout Image   │
+ │   (α, δ, u, g, r, i, z, redshift)   │       │            (96 × 96 RGB)             │
+ └──────────────────┬──────────────────┘       └──────────────────┬───────────────────┘
+                    ▼                                             ▼
+      11 Tabular Models (ML/DL/Unsup.)              4-Block PyTorch StellarCNN
+    RF · DT · LR · NB · KNN · SVM · KMeans               (GALAXY vs STAR)
+          MLP · LSTM · GRU · SOM                                  │
+                    │                                             ▼
+                    ▼                              Grad-CAM Visual Heatmap +
+     XAI Attributions (SHAP / IG / BMU)             Morphology & Color Metrics
+                    │                                             │
+                    └──────────────────────┬──────────────────────┘
+                                           ▼
+                      XAI-to-Research Bridge (src/xai_research_bridge.py)
+                                           ▼
+                      Two-Stage Hybrid RAG (src/research_retrieval.py)
+                       ├─ Stage 1: TF-IDF lexical filter (262,448 chunks)
+                       └─ Stage 2: Semantic rerank (BAAI/bge-small-en-v1.5)
+                                           ▼
+                      Local LLM Explainer & Chat (src/llm_explainer.py)
+                       └─ Qwen2.5-1.5B-Instruct (4-bit GGUF, thread-safe)
+                                           ▼
+                      Interactive FastAPI Dashboard (steller22/stellar-dashboard)
 ```
 
 ---
 
-## Model Benchmark Results (Test Set: 15,000 SDSS Objects)
+## Complete 12-Model Benchmark Results
 
-All 8 models were evaluated on the same independent **15,000-sample test set** using **Macro-averaged** Precision, Recall, and F1-Score (`average='macro'`):
+### A. Tabular SDSS Classification (Test Set: 15,000 Independent Objects)
+All 11 tabular models were evaluated on the exact same stratified **15,000-sample test set** using **Macro-averaged** Precision, Recall, and F1-Score (`average='macro'`):
 
-| Model | Type | Accuracy | Macro Precision | Macro Recall | Macro F1-Score |
+| Model | Category | Accuracy | Macro Precision | Macro Recall | Macro F1-Score |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Random Forest** | Classical ML | **97.95%** | **97.69%** | **97.55%** | **97.62%** |
 | **GRU (PyTorch)** | Deep Learning (RNN) | 97.21% | 96.92% | 96.70% | 96.79% |
 | **Decision Tree** | Classical ML | 97.17% | 96.36% | 97.22% | 96.77% |
 | **ANN / MLP (PyTorch)** | Deep Learning | 97.13% | 96.60% | 96.90% | 96.74% |
+| **SVM (RBF, C=30)** | Classical ML | 97.12% | 96.90% | 96.56% | 96.70% |
 | **LSTM (PyTorch)** | Deep Learning (RNN) | 96.93% | 96.85% | 96.18% | 96.47% |
 | **Logistic Regression** | Classical ML | 95.53% | 94.19% | 95.79% | 94.96% |
+| **KNN (k=5, distance)** | Classical ML | 93.96% | 93.71% | 92.93% | 93.30% |
 | **SOM (PyTorch)** | Unsupervised + Label Mapping | 93.25% | 91.49% | 94.26% | 92.68% |
 | **Naive Bayes** | Classical ML | 92.34% | 90.42% | 92.78% | 91.48% |
-
-> **Deployed in Dashboard:** `Random Forest`, `Decision Tree`, `Logistic Regression`, `Naive Bayes`, `PyTorch MLP`, and `PyTorch SOM` (`LSTM` and `GRU` are benchmarked in `notebooks/04_stellar_ml_training.ipynb`).
+| **K-Means (k=48)** | Unsupervised + Label Mapping | 85.59% | 85.29% | 82.83% | 83.98% |
 
 <div align="center">
-  <img src="docs/assets/model_comparison.png" alt="8-Model Comparison Chart" width="90%"/>
+  <img src="docs/assets/all_11_models_benchmark.png" alt="All 11 Tabular Models Benchmark" width="90%"/>
+  <br/><br/>
+  <img src="docs/assets/models_decision_boundaries.png" alt="Decision Boundaries of All 11 Models on Real SDSS Data" width="96%"/>
   <br/>
-  <sub><i>Test-set comparison across all 8 ML, Deep Learning, and Unsupervised SOM models.</i></sub>
+  <sub><i><b>How Each Model Sees the Universe:</b> Decision boundaries of all 11 trained models overlaid on real SDSS data in the <code>[redshift, green - red]</code> plane.</i></sub>
 </div>
 
 ---
 
-## Unsupervised Self-Organizing Map (SOM)
+## Model Deep Dive & Visualizations
 
-The `10×10` PyTorch SOM was trained **purely unsupervised** on `[redshift, g - r]` without labels, then evaluated via post-training majority-vote label mapping on each neuron (**93.25%** test accuracy):
+### 1. KNN & Support Vector Machine (SVM)
+- **KNN (`k=5, weights='distance'`):** Scaled with `StandardScaler`, tuned across `k = [3, 5, 9, 15, 21]`, achieving **93.96% accuracy**.
+- **SVM (RBF Kernel, `C=30.0`):** Tuned on a 15,000-sample stratified subset and fitted with `probability=True` on all 70,000 training objects, reaching **97.12% accuracy**.
+
+<div align="center">
+  <img src="docs/assets/knn_tuning.png" alt="KNN Tuning Curve" width="48%"/>
+  <img src="docs/assets/svm_confusion_matrix.png" alt="SVM Confusion Matrix" width="48%"/>
+</div>
+
+### 2. Unsupervised Learning: SOM & K-Means (with Majority-Vote Label Mapping)
+- **SOM (`10×10` PyTorch Grid):** Trained purely unsupervised on `[redshift, green - red]` for 20,000 iterations, achieving **93.25% accuracy** after post-training neuron labeling.
+- **K-Means (`k=48`):** Initially scored `77.62%` on all 8 features because sky coordinates (`alpha`, `delta`) act as Euclidean distance noise. By restricting K-Means to the **6 physical photometric + redshift features** with `1st–99th percentile` outlier clipping, accuracy jumped to **85.59%** (`QSO F1 = 0.92`, `GALAXY F1 = 0.89`).
 
 <div align="center">
   <img src="docs/assets/som_maps.png" alt="SOM U-Matrix, Hit Map, and Class Map" width="95%"/>
-  <br/>
-  <sub><i>SOM U-Matrix (cluster boundaries), Hit Map (object density), and Class Map (topology preservation).</i></sub>
+  <br/><br/>
+  <img src="docs/assets/kmeans_clusters.png" alt="K-Means Mapped Clusters and Confusion Matrix" width="90%"/>
 </div>
 
----
+### 3. Space Image Classification: PyTorch `StellarCNN` + Grad-CAM
+- **Dataset:** **10,000 real SDSS DR17 JPEG cutouts** (`5,000 GALAXY` + `5,000 STAR`, resized to `96×96` RGB; *note: optical cutouts separate resolved galaxies from point-source stars, whereas separating QSOs from stars requires spectroscopic redshift*).
+- **Architecture & Training:** 4 Conv2d+BatchNorm+ReLU blocks (`32 → 64 → 128 → 128`) + `AdaptiveAvgPool2d`, trained with random flips/rotations, `AdamW`, and `CosineAnnealingLR` for 12 epochs → **87.00% Test Accuracy / 87.00% Macro F1** (`1,250` test images).
+- **Visual XAI:** Smooth **Grad-CAM** overlays + quantitative core-vs-halo energy, focus footprint, core contrast ratio, and RGB color tone.
 
-## Scientific Text Mining (80,184 arXiv Papers)
+<div align="center">
+  <img src="docs/assets/cnn_training_curves.png" alt="CNN Training Loss and Validation Macro F1" width="85%"/>
+  <br/><br/>
+  <img src="docs/assets/cnn_gradcam_grid.png" alt="CNN Grad-CAM Visual XAI on SDSS Test Cutouts" width="90%"/>
+</div>
 
-We filtered and cleaned **80,184** astrophysics papers from arXiv, split them into **262,448** sentence-aware chunks, and applied **TF-IDF (`ngram_range=(1,2)`)** + **NMF Topic Modeling (`8` topics)** to uncover domain-specific terminology:
+### 4. Scientific Text Mining (`80,184` arXiv Papers)
+Cleaned LaTeX expressions from **80,184** astrophysics papers, split them into **262,448** chunks, and extracted domain terminology with **TF-IDF (`ngram_range=(1,2)`)** and **8 NMF topics**:
 
 <div align="center">
   <img src="docs/assets/tfidf_class_terms.png" alt="Class-Specific TF-IDF Terms" width="95%"/>
-  <br/>
-  <sub><i>Top TF-IDF scientific terms across Galaxy, Star, and Quasar / AGN literature.</i></sub>
 </div>
-
----
-
-## Key Features
-
-- **Multi-Angle Explainable AI (XAI):**
-  - `SHAP` (`TreeExplainer` for RF/DT, exact attributions for LR/NB), `Integrated Gradients` for PyTorch MLP, and `BMU` neuron mapping for SOM.
-  - Runner-up class comparison, astronomical sanity checks, What-If sensitivity curves, and Counterfactual analysis.
-- **Two-Stage Hybrid RAG (`src/research_retrieval.py`):**
-  - **Stage 1:** Fast TF-IDF lexical retrieval (`top 80` candidates across `262,448` chunks).
-  - **Stage 2:** Semantic reranking with `fastembed` (`BAAI/bge-small-en-v1.5`) returning the top 5 unique arXiv papers with clickable links.
-- **Local Quantized LLM (`src/llm_explainer.py`):**
-  - Runs **`Qwen2.5-1.5B-Instruct`** (`Q4_K_M` 4-bit GGUF via `llama-cpp-python`, thread-safe for FastAPI).
-  - Explains predictions using both XAI evidence and retrieved arXiv papers (clearly distinguishing model evidence from literature context).
-  - Includes an interactive multi-turn **Astro AI Chat** (`POST /ask-llm`) directly in the dashboard.
 
 ---
 
@@ -138,11 +155,10 @@ We filtered and cleaned **80,184** astrophysics papers from arXiv, split them in
 
 ```text
 llm/
-├── docs/assets/                      # Visualizations & benchmark charts
+├── docs/assets/                      # UI screenshots & notebook benchmark charts
 ├── data/
-│   ├── raw/                          # Place star_classification.csv & astroexplain_research_corpus.csv here
-│   ├── processed/
-│   │   └── tfidf_topic_summary.json  # Saved TF-IDF & NMF topic mining summary
+│   ├── raw/                          # star_classification.csv, astroexplain_research_corpus.csv, sdss_images/
+│   ├── processed/                    # tfidf_topic_summary.json & cleaned chunks
 │   └── cache/                        # Auto-generated TF-IDF retrieval cache
 ├── models/
 │   └── llm/                          # Place GGUF model (Qwen2.5-1.5B-Instruct-Q4_K_M.gguf) here
@@ -150,16 +166,18 @@ llm/
 │   ├── 01_arxiv_corpus_kaggle.ipynb           # Step 1: arXiv corpus filtering (Kaggle)
 │   ├── 02_scientific_text_preprocessing.ipynb # Step 2: LaTeX cleaning & chunking
 │   ├── 03_scientific_text_mining.ipynb        # Step 3: TF-IDF & NMF topic modeling
-│   └── 04_stellar_ml_training.ipynb           # Step 4: 8-Model ML, DL & SOM training
+│   └── 04_stellar_ml_training.ipynb           # Step 4: 12-Model ML, DL, Unsupervised & CNN training
 ├── src/
 │   ├── config.py                     # Centralized paths & model configuration
+│   ├── train_new_models.py           # Reproducible training script for LSTM, GRU, KNN, K-Means, SVM, CNN
 │   ├── research_retrieval.py         # Two-stage hybrid search (TF-IDF + fastembed)
 │   ├── xai_research_bridge.py        # Connects ML + XAI outputs to arXiv retrieval
 │   └── llm_explainer.py              # Local Qwen2.5 grounded explainer & chat
 ├── steller22/
 │   └── stellar-dashboard/
-│       ├── app.py                    # FastAPI backend (/predict, /explain, /research-explain, /ask-llm, /text-mining)
-│       ├── web/index.html            # Interactive glassmorphic dashboard + AI Chat UI
+│       ├── app.py                    # FastAPI backend (/predict, /explain, /research-explain, /predict-image, /ask-llm, /text-mining)
+│       ├── web/index.html            # Interactive Light/Dark dashboard + CNN Vision + AI Chat UI
+│       ├── web/samples/              # Sample SDSS cutout images for instant CNN testing
 │       ├── class_profile.json        # Per-class feature quantiles
 │       └── medians.json              # Imputation medians
 ├── requirements.txt
@@ -171,7 +189,7 @@ llm/
 
 ## Setup & Running Locally
 
-> **Note:** Large model weights (`*.gguf`, `*.pkl`, `*.pth`) and datasets (`*.csv`) are excluded via `.gitignore` to keep the repository lightweight.
+> **Note:** Large model weights (`*.gguf`, `*.pkl`, `*.pth`) and raw datasets (`*.csv`, `sdss_images/`) are excluded via `.gitignore` to keep the repository lightweight.
 
 1. **Install dependencies:**
    ```bash
@@ -179,8 +197,8 @@ llm/
    ```
 
 2. **Prepare local data & models:**
-   - Place `star_classification.csv` and `astroexplain_research_corpus.csv` in `data/raw/` and run `notebooks/02_scientific_text_preprocessing.ipynb` to generate `data/processed/astroexplain_chunks.csv`.
-   - Run `notebooks/04_stellar_ml_training.ipynb` (or `steller22/stellar-dashboard/train_missing_models.py`) to populate `steller22/stellar-dashboard/saved_models/`.
+   - Place `star_classification.csv` and `astroexplain_research_corpus.csv` in `data/raw/`, and run `notebooks/02_scientific_text_preprocessing.ipynb`.
+   - Train/export models via `notebooks/04_stellar_ml_training.ipynb` (or `python -m src.train_new_models`).
    - Download `Qwen2.5-1.5B-Instruct-Q4_K_M.gguf` into `models/llm/`.
 
 3. **Launch the dashboard:**
