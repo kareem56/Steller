@@ -18,10 +18,10 @@
     "F1-Score": 0.933
   },
   "K-Means": {
-    "Accuracy": 0.7762,
-    "Precision": 0.7865,
-    "Recall": 0.6818,
-    "F1-Score": 0.7144
+    "Accuracy": 0.8559,
+    "Precision": 0.8529,
+    "Recall": 0.8283,
+    "F1-Score": 0.8398
   },
   "SVM (RBF)": {
     "Accuracy": 0.9712,
@@ -30,9 +30,9 @@
     "F1-Score": 0.967
   },
   "CNN (SDSS Images)": {
-    "Accuracy": 0.848,
-    "Precision": 0.8517,
-    "Recall": 0.848,
-    "F1-Score": 0.8476
+    "Accuracy": 0.87,
+    "Precision": 0.88,
+    "Recall": 0.87,
+    "F1-Score": 0.87
   }
 }
